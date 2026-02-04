@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Frog Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #171717; /* neutral-900 */
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #10b981; /* emerald-500 */
+            float: left;
+            margin-right: 0.75rem;
+            line-height: 1;
+        }
+
+        .tab-button.active {
+            border-color: #10b981;
+            background-color: rgba(16, 185, 129, 0.1);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .content-pane {
+            display: none;
+        }
+
+        .content-pane.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-neutral-100 p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 text-center">
+            <div class="inline-block px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-xs font-bold uppercase tracking-widest mb-4">
+                Nature's Living Ghost
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-emerald-500 mb-4 tracking-tight">
+                THE GLASS FROG
+            </h1>
+            <p class="text-xl text-neutral-400 max-w-2xl mx-auto italic">
+                "The only vertebrate that achieves invisibility by hiding its own blood."
+            </p>
+        </header>
+
+        <!-- Geographic Range Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="globe" class="text-blue-400"></i>
+                Global Distribution & Habitat
+            </h2>
+            <div class="bg-neutral-800/30 p-8 rounded-3xl border border-neutral-800 relative overflow-hidden">
+                <div class="absolute top-[-20px] left-[-20px] opacity-5 pointer-events-none text-neutral-100">
+                    <i data-lucide="map-pin" style="width: 200px; height: 200px;"></i>
+                </div>
+                <p class="text-lg leading-relaxed text-neutral-300 relative z-10 drop-cap">
+                    The ethereal Glass Frog is primarily confined to the neotropics, with a vast range that stretches from the southern tip of 
+                    <strong class="text-neutral-100"> Mexico</strong> and through the lush, biodiverse corridors of <strong class="text-neutral-100">Central America</strong>—including the humid lowland 
+                    rainforests of <strong class="text-neutral-100">Belize, Costa Rica, and Panama</strong>. Their distribution continues southwards into the South American 
+                    continent, where they are most densely populated along the misty, high-elevation slopes of the <strong class="text-neutral-100">Andean Mountains</strong>. 
+                    In countries like <strong class="text-neutral-100">Colombia, Ecuador, Peru, and Bolivia</strong>, they thrive in montane cloud forests where humidity is nearly 
+                    constant, allowing their permeable, translucent skin to stay hydrated. Furthermore, they have established significant 
+                    populations within the <strong class="text-neutral-100">Amazon Basin</strong> and across the <strong class="text-neutral-100">Guiana Shield</strong>, spanning <strong class="text-neutral-100">Brazil, Guyana, 
+                    and Venezuela</strong>. Within these regions, they are almost exclusively arboreal, favoring the vegetation directly overhanging 
+                    fast-flowing mountain streams or riverine habitats. This specific placement is crucial for their survival strategy: when 
+                    their tadpoles hatch from their jelly-like clutches on the underside of leaves, they drop directly into the oxygen-rich 
+                    currents below to begin the next stage of their life cycle.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Tabs Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <!-- Tab Transparency -->
+            <button onclick="switchTab('transparency')" id="tab-transparency" class="tab-button active p-6 rounded-2xl border-2 border-neutral-800 bg-neutral-800/50 hover:border-neutral-600 transition-all duration-300 text-left flex flex-col gap-3">
+                <div class="p-2 bg-neutral-900 rounded-lg w-fit">
+                    <i data-lucide="droplets" class="text-blue-400"></i>
+                </div>
+                <h3 class="font-bold text-lg">The 'Liver Trick'</h3>
+                <p class="text-sm text-neutral-400 line-clamp-2">
+                    How they hide 90% of their blood to become invisible.
+                </p>
+            </button>
+
+            <!-- Tab Parenting -->
+            <button onclick="switchTab('parenting')" id="tab-parenting" class="tab-button p-6 rounded-2xl border-2 border-neutral-800 bg-neutral-800/50 hover:border-neutral-600 transition-all duration-300 text-left flex flex-col gap-3">
+                <div class="p-2 bg-neutral-900 rounded-lg w-fit">
+                    <i data-lucide="heart" class="text-red-400"></i>
+                </div>
+                <h3 class="font-bold text-lg">Heroic Fathers</h3>
+                <p class="text-sm text-neutral-400 line-clamp-2">
+                    Weeks of guarding eggs from wasps and dehydration.
+                </p>
+            </button>
+
+            <!-- Tab Defense -->
+            <button onclick="switchTab('defense')" id="tab-defense" class="tab-button p-6 rounded-2xl border-2 border-neutral-800 bg-neutral-800/50 hover:border-neutral-600 transition-all duration-300 text-left flex flex-col gap-3">
+                <div class="p-2 bg-neutral-900 rounded-lg w-fit">
+                    <i data-lucide="shield" class="text-emerald-400"></i>
+                </div>
+                <h3 class="font-bold text-lg">Edge Diffusion</h3>
+                <p class="text-sm text-neutral-400 line-clamp-2">
+                    Blurring the boundaries between frog and leaf.
+                </p>
+            </button>
+        </div>
+
+        <!-- Detail Display Area -->
+        <div class="bg-neutral-800/40 rounded-3xl p-8 border border-neutral-700/50 mb-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+                <i data-lucide="info" style="width: 120px; height: 120px;"></i>
+            </div>
+            <div id="content-transparency" class="content-pane active relative z-10">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-emerald-100">
+                    <i data-lucide="zap" class="text-yellow-400"></i>
+                    Scientific Breakdown: Transparency
+                </h2>
+                <p class="text-lg leading-relaxed text-neutral-300 mb-6">
+                    In 2022, researchers discovered that when these frogs sleep, they divert 90% of their red blood cells into their liver. By 'hiding' their blood, they become 2-3 times more transparent. The liver itself is packed with reflective crystals that help mask the trapped blood, allowing them to blend perfectly with the leaf's green hue.
+                </p>
+                <div class="bg-neutral-900/80 p-5 rounded-xl border-l-4 border-emerald-500 shadow-inner">
+                    <span class="text-emerald-400 font-bold uppercase text-xs tracking-widest block mb-1">Cool Fact</span>
+                    <p class="text-neutral-200">Their bones are actually green because they contain biliverdin, a bile pigment that is usually toxic but they've evolved to tolerate!</p>
+                </div>
+            </div>
+
+            <div id="content-parenting" class="content-pane relative z-10">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-emerald-100">
+                    <i data-lucide="zap" class="text-yellow-400"></i>
+                    Scientific Breakdown: Parenting
+                </h2>
+                <p class="text-lg leading-relaxed text-neutral-300 mb-6">
+                    The father is the primary guardian. He will sit on the eggs for weeks, protecting them from wasps and spiders. In a behavior called 'water-brooding,' he absorbs water through his skin and then presses his body against the eggs to keep them from drying out in the humid air.
+                </p>
+                <div class="bg-neutral-900/80 p-5 rounded-xl border-l-4 border-emerald-500 shadow-inner">
+                    <span class="text-emerald-400 font-bold uppercase text-xs tracking-widest block mb-1">Cool Fact</span>
+                    <p class="text-neutral-200">Some species have evolved 'egg-kicking' maneuvers to knock predatory wasps off their leaf and into the stream!</p>
+                </div>
+            </div>
+
+            <div id="content-defense" class="content-pane relative z-10">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-emerald-100">
+                    <i data-lucide="zap" class="text-yellow-400"></i>
+                    Scientific Breakdown: Edge Diffusion
+                </h2>
+                <p class="text-lg leading-relaxed text-neutral-300 mb-6">
+                    The Glass Frog's translucent legs blur the boundary between its body and the leaf. This is called 'edge diffusion.' Combined with their ability to stay perfectly still for hours, they effectively 'melt' into the background, defeating the visual search patterns of predatory birds.
+                </p>
+                <div class="bg-neutral-900/80 p-5 rounded-xl border-l-4 border-emerald-500 shadow-inner">
+                    <span class="text-emerald-400 font-bold uppercase text-xs tracking-widest block mb-1">Cool Fact</span>
+                    <p class="text-neutral-200">They can jump over 10 feet (3 meters) in a single bound—roughly 100 times their body length.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bio-Secrets Grid -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-purple-400"></i>
+                Deep Secrets
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 bg-neutral-800/20 border border-neutral-800 rounded-2xl hover:border-neutral-700 transition-colors">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="microscope" class="text-purple-400" size="20"></i>
+                        <h4 class="font-bold text-sm text-neutral-100">Internal Armor</h4>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        Organs are wrapped in a white, reflective membrane (peritoneum) to protect from UV and hide shadows.
+                    </p>
+                </div>
+                <div class="p-5 bg-neutral-800/20 border border-neutral-800 rounded-2xl hover:border-neutral-700 transition-colors">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="sparkles" class="text-cyan-400" size="20"></i>
+                        <h4 class="font-bold text-sm text-neutral-100">Infrared Masking</h4>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        Some species reflect infrared light like plants do, hiding from predators with heat-sensing capabilities.
+                    </p>
+                </div>
+                <div class="p-5 bg-neutral-800/20 border border-neutral-800 rounded-2xl hover:border-neutral-700 transition-colors">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="waves" class="text-blue-300" size="20"></i>
+                        <h4 class="font-bold text-sm text-neutral-100">Suction Grip</h4>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        Expanded toe pads with specialized skin allow them to cling to wet leaves in torrential rainforest rain.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Species List -->
+        <section>
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="eye" class="text-emerald-400"></i>
+                Legendary Species
+            </h2>
+            <div class="space-y-4">
+                <div class="group bg-neutral-800/30 hover:bg-neutral-800/60 p-6 rounded-2xl border border-neutral-800 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-emerald-300 group-hover:text-emerald-400 transition-colors">Reticulated Glass Frog</h4>
+                            <span class="text-xs text-neutral-500 italic block mb-2">Hyalinobatrachium valerioi</span>
+                            <p class="text-neutral-400 text-sm max-w-xl">Its back has yellow spots that look exactly like its own egg clutches, tricking predators.</p>
+                        </div>
+                        <div class="px-4 py-2 bg-emerald-500/10 rounded-full border border-emerald-500/20 text-emerald-400 text-xs font-bold whitespace-nowrap h-fit">The Pattern Master</div>
+                    </div>
+                </div>
+                <div class="group bg-neutral-800/30 hover:bg-neutral-800/60 p-6 rounded-2xl border border-neutral-800 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-emerald-300 group-hover:text-emerald-400 transition-colors">Ghost Glass Frog</h4>
+                            <span class="text-xs text-neutral-500 italic block mb-2">Sachatamia ilex</span>
+                            <p class="text-neutral-400 text-sm max-w-xl">One of the largest species, capable of changing pigment intensity to match leaf brightness.</p>
+                        </div>
+                        <div class="px-4 py-2 bg-emerald-500/10 rounded-full border border-emerald-500/20 text-emerald-400 text-xs font-bold whitespace-nowrap h-fit">The Giant</div>
+                    </div>
+                </div>
+                <div class="group bg-neutral-800/30 hover:bg-neutral-800/60 p-6 rounded-2xl border border-neutral-800 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-emerald-300 group-hover:text-emerald-400 transition-colors">Fleischmann’s Glass Frog</h4>
+                            <span class="text-xs text-neutral-500 italic block mb-2">Hyalinobatrachium fleischmanni</span>
+                            <p class="text-neutral-400 text-sm max-w-xl">The classic 'glass' frog with a heart and liver clearly visible through its belly skin.</p>
+                        </div>
+                        <div class="px-4 py-2 bg-emerald-500/10 rounded-full border border-emerald-500/20 text-emerald-400 text-xs font-bold whitespace-nowrap h-fit">Standard Transparent</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center text-neutral-500 text-sm border-t border-neutral-800 pt-8">
+            <p>The primary component of a healthy neotropical ecosystem.</p>
+            <p class="mt-2 text-neutral-600 uppercase text-[10px] tracking-[0.2em]">Endless Exploration • 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Update Buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Update Content
+            document.querySelectorAll('.content-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            document.getElementById('content-' + tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
